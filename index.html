@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Корпоративное приглашение | 31.12.2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', 'Arial', sans-serif;
+            background: #121110;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #f5efe6;
+        }
+
+        .card {
+            max-width: 640px;
+            width: 100%;
+            background: #1b1815;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: clamp(28px, 6vw, 48px) clamp(20px, 5vw, 38px);
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        .event-tag {
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: #d4af37;
+            margin-bottom: 16px;
+        }
+
+        .company-name {
+            font-family: 'Cormorant Garamond', 'Georgia', serif;
+            font-size: clamp(2.1rem, 7vw, 3.3rem);
+            font-weight: 600;
+            line-height: 1.15;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .event-subtitle {
+            font-size: clamp(0.95rem, 3vw, 1.1rem);
+            color: #cfc4b2;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .date-box {
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 16px 10px;
+            margin: 22px 0;
+        }
+
+        .date-value {
+            font-family: 'Cormorant Garamond', 'Georgia', serif;
+            font-size: clamp(1.6rem, 5vw, 2.2rem);
+            color: #d4af37;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+        }
+
+        .time-value {
+            margin-top: 6px;
+            font-size: 0.9rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #e6dccb;
+        }
+
+        .venue-block {
+            margin: 24px 0;
+        }
+
+        .venue-name {
+            font-family: 'Cormorant Garamond', 'Georgia', serif;
+            font-size: clamp(1.35rem, 4vw, 1.75rem);
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .venue-address {
+            font-size: 0.95rem;
+            color: #b7ab97;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .map-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: rgba(212, 175, 55, 0.08);
+            color: #f5efe6;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .map-btn:hover {
+            background: #d4af37;
+            color: #121110;
+            border-color: #d4af37;
+        }
+
+        .extra-note {
+            margin: 24px 0;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.9rem;
+            color: #d8cebe;
+            line-height: 1.6;
+        }
+
+        .rsvp-section {
+            margin-top: 26px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .rsvp-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #d4af37;
+            margin-bottom: 14px;
+        }
+
+        .rsvp-form {
+            max-width: 380px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .guest-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: #121110;
+            color: #ffffff;
+            font-family: 'Inter', 'Arial', sans-serif;
+            font-size: 0.95rem;
+            text-align: center;
+            outline: none;
+        }
+
+        .guest-input::placeholder {
+            color: #8c8272;
+        }
+
+        .guest-input:focus {
+            border-color: #d4af37;
+        }
+
+        .wa-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 20px;
+            background: #25D366;
+            color: #111111;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.06em;
+            transition: background-color 0.2s ease;
+        }
+
+        .wa-btn:hover {
+            background: #20bd5a;
+        }
+
+        .organizer-info {
+            margin-top: 18px;
+            font-size: 0.9rem;
+            color: #cfc4b2;
+            line-height: 1.6;
+        }
+
+        .organizer-info a {
+            color: #d4af37;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.5);
+        }
+
+        .footer-note {
+            margin-top: 24px;
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #8c8272;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            .map-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="event-tag" id="eventTag">НОВОГОДНИЙ КОРПОРАТИВ</div>
+        <h1 class="company-name" id="companyName">КОМАНДА «ГОРИЗОНТ»</h1>
+        <p class="event-subtitle" id="eventSubtitle">Приглашаем коллег и партнёров провести вечер вместе и подвести итоги года.</p>
+
+        <div class="date-box">
+            <div class="date-value" id="eventDate">31.12.2026</div>
+            <div class="time-value" id="eventTime">СБОР ГОСТЕЙ В 19:00</div>
+        </div>
+
+        <div class="venue-block">
+            <div class="venue-name" id="venueName">Ресторан «Атриум»</div>
+            <div class="venue-address" id="venueAddress">г. Костанай, ул. Центральная, 24</div>
+
+            <div class="map-buttons">
+                <a id="btn2gis" href="#" target="_blank" rel="noopener noreferrer" class="map-btn">
+                    <i class="fas fa-location-dot"></i> 2GIS
+                </a>
+                <a id="btnGoogle" href="#" target="_blank" rel="noopener noreferrer" class="map-btn">
+                    <i class="fab fa-google"></i> Google Карты
+                </a>
+                <a id="btnYandex" href="#" target="_blank" rel="noopener noreferrer" class="map-btn">
+                    <i class="fas fa-map"></i> Яндекс Карты
+                </a>
+            </div>
+        </div>
+
+        <div class="extra-note" id="extraNote">Дресс-код: вечерний / smart casual</div>
+
+        <div class="rsvp-section">
+            <div class="rsvp-label" id="rsvpLabel">ПОДТВЕРДИТЬ УЧАСТИЕ</div>
+            <div class="rsvp-form">
+                <input
+                    type="text"
+                    id="guestFullName"
+                    class="guest-input"
+                    placeholder="Фамилия и имя"
+                    autocomplete="name"
+                >
+                <a id="waConfirmBtn" href="#" target="_blank" rel="noopener noreferrer" class="wa-btn">
+                    <i class="fab fa-whatsapp"></i>
+                    <span id="waBtnText">Подтвердить в WhatsApp</span>
+                </a>
+            </div>
+
+            <div class="organizer-info" id="organizerInfo">
+                Организатор: <strong id="organizerName">Алина</strong> • <a id="organizerPhoneLink" href="tel:+77771234567">+7 (777) 123-45-67</a>
+            </div>
+        </div>
+
+        <div class="footer-note" id="footerNote">31.12.2026 • ДО ВСТРЕЧИ НА ВЕЧЕРЕ</div>
+    </div>
+
+    <script>
+        const EVENT_CONFIG = {
+            pageTitle: "Корпоративное приглашение | 31.12.2026",
+            eventTag: "НОВОГОДНИЙ КОРПОРАТИВ",
+            companyName: "КОМАНДА «ГОРИЗОНТ»",
+            subtitle: "Приглашаем коллег и партнёров провести вечер вместе и подвести итоги года.",
+            dateText: "31.12.2026",
+            timeText: "СБОР ГОСТЕЙ В 19:00",
+            venueName: "Ресторан «Атриум»",
+            venueAddress: "г. Костанай, ул. Центральная, 24",
+            extraNote: "Дресс-код: вечерний / smart casual",
+            mapLinks: {
+                twoGis: "https://2gis.kz/kostanay/search/%D0%A0%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%20%D0%90%D1%82%D1%80%D0%B8%D1%83%D0%BC%20%D0%9A%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%B0%D0%B9",
+                google: "https://www.google.com/maps/search/?api=1&query=Ресторан+Атриум+Костанай",
+                yandex: "https://yandex.kz/maps/?text=Ресторан%20Атриум%20Костанай"
+            },
+            rsvpLabel: "ПОДТВЕРДИТЬ УЧАСТИЕ",
+            placeholderName: "Фамилия и имя",
+            waButtonText: "Подтвердить в WhatsApp",
+            organizerName: "Алина",
+            phoneDisplay: "+7 (777) 123-45-67",
+            phoneTel: "+77771234567",
+            waPhone: "77771234567",
+            messageWithName: "Здравствуйте! Я {name}, буду на корпоративе 31.12.2026.",
+            messageWithoutName: "Здравствуйте! Буду на корпоративе 31.12.2026.",
+            footerNote: "31.12.2026 • ДО ВСТРЕЧИ НА ВЕЧЕРЕ"
+        };
+
+        function setText(id, val) {
+            const el = document.getElementById(id);
+            if (el && val !== undefined) el.textContent = val;
+        }
+
+        function updateWaLink() {
+            const waBtn = document.getElementById("waConfirmBtn");
+            if (!waBtn) return;
+
+            const digits = String(EVENT_CONFIG.waPhone || EVENT_CONFIG.phoneDisplay || "").replace(/\D/g, "");
+            if (!digits) {
+                waBtn.href = "#";
+                return;
+            }
+
+            const input = document.getElementById("guestFullName");
+            const guestName = input ? input.value.trim() : "";
+            const template = guestName
+                ? EVENT_CONFIG.messageWithName
+                : EVENT_CONFIG.messageWithoutName;
+            const finalText = String(template || "").replace("{name}", guestName);
+
+            waBtn.href = `https://wa.me/${digits}?text=${encodeURIComponent(finalText)}`;
+        }
+
+        (function applyConfig() {
+            if (EVENT_CONFIG.pageTitle) document.title = EVENT_CONFIG.pageTitle;
+
+            setText("eventTag", EVENT_CONFIG.eventTag);
+            setText("companyName", EVENT_CONFIG.companyName);
+            setText("eventSubtitle", EVENT_CONFIG.subtitle);
+            setText("eventDate", EVENT_CONFIG.dateText);
+            setText("eventTime", EVENT_CONFIG.timeText);
+            setText("venueName", EVENT_CONFIG.venueName);
+            setText("venueAddress", EVENT_CONFIG.venueAddress);
+            setText("extraNote", EVENT_CONFIG.extraNote);
+            setText("rsvpLabel", EVENT_CONFIG.rsvpLabel);
+            setText("waBtnText", EVENT_CONFIG.waButtonText);
+            setText("organizerName", EVENT_CONFIG.organizerName);
+            setText("footerNote", EVENT_CONFIG.footerNote);
+
+            const nameInput = document.getElementById("guestFullName");
+            if (nameInput && EVENT_CONFIG.placeholderName) {
+                nameInput.placeholder = EVENT_CONFIG.placeholderName;
+            }
+
+            const btn2gis = document.getElementById("btn2gis");
+            const btnGoogle = document.getElementById("btnGoogle");
+            const btnYandex = document.getElementById("btnYandex");
+            if (btn2gis && EVENT_CONFIG.mapLinks?.twoGis) btn2gis.href = EVENT_CONFIG.mapLinks.twoGis;
+            if (btnGoogle && EVENT_CONFIG.mapLinks?.google) btnGoogle.href = EVENT_CONFIG.mapLinks.google;
+            if (btnYandex && EVENT_CONFIG.mapLinks?.yandex) btnYandex.href = EVENT_CONFIG.mapLinks.yandex;
+
+            const phoneLink = document.getElementById("organizerPhoneLink");
+            if (phoneLink) {
+                phoneLink.textContent = EVENT_CONFIG.phoneDisplay || "";
+                if (EVENT_CONFIG.phoneTel) phoneLink.href = `tel:${EVENT_CONFIG.phoneTel}`;
+            }
+
+            updateWaLink();
+        })();
+
+        const guestInput = document.getElementById("guestFullName");
+        const waConfirmBtn = document.getElementById("waConfirmBtn");
+        if (guestInput) guestInput.addEventListener("input", updateWaLink);
+        if (waConfirmBtn) waConfirmBtn.addEventListener("click", updateWaLink);
+    </script>
+</body>
+</html>
